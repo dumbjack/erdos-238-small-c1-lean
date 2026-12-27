@@ -4,5 +4,10 @@
   "theorem_names": [
     "Erdos238.erdos_238.variants.small_c1"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
