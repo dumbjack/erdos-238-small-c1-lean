@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Erdős Problem 238 — Long Runs of Consecutive Primes with Gaps Exceeding c₂ (Small c₁)
+  description: Lean 4 formalization by Gemini Neon of Erdos238.erdos_238.variants.small_c1
+    from google-deepmind/formal-conjectures, proving that for every c₂ > 0 there exists
+    sufficiently small c₁ > 0 such that for all sufficiently large x there are more than
+    c₁ * log x consecutive primes <= x with every consecutive gap > c₂.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N05
+  - 11A41
+sources:
+- title: Erdős Problem 238 (Long Runs of Consecutive Primes with Large Gaps)
+  authors:
+  - Paul Erdős
+  location: https://www.erdosproblems.com/238
+  type: other
+  relationship: formalizes
+  note: Proves the classical sieve-theoretic variant that for any c₂ > 0 and sufficiently
+    small c₁ > 0, every sufficiently large x admits > c₁ * log x consecutive primes <= x
+    with all consecutive gaps > c₂.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/238.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/238.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos238.erdos_238.variants.small_c1 (and primeGap
+    from FormalConjecturesForMathlib/NumberTheory/PrimeGap.lean).'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/238.lean
+  relationship: adapts
+  note: Adapted primeGap and Erdos238.erdos_238.variants.small_c1.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos238.erdos_238.variants.small_c1 from
+    google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos238
+  statements:
+  - name: erdos_238.variants.small_c1
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/238.lean.
